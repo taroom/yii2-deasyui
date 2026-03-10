@@ -34,7 +34,7 @@
     "autoload-dev": {
         "psr-4": {
             "common\\tests\\": ["common/tests/", "common/tests/_support"],
-            "frontend\\tests\\": ["rebeka/tests/", "rebeka/tests/_support"]
+            "rebeka\\tests\\": ["rebeka/tests/", "rebeka/tests/_support"]
         }
     },
     "config": {

@@ -1,6 +1,6 @@
 <?php
 
-namespace frontend\tests;
+namespace rebeka\tests;
 
 /**
  * Inherited Methods

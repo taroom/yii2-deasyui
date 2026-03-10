@@ -1,11 +1,11 @@
 <?php
 
-namespace frontend\assets;
+namespace rebeka\assets;
 
 use yii\web\AssetBundle;
 
 /**
- * Main frontend application asset bundle.
+ * Main rebeka application asset bundle.
  */
 class AppAsset extends AssetBundle
 {

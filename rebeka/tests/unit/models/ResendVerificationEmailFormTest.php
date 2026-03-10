@@ -1,15 +1,15 @@
 <?php
 
-namespace frontend\tests\unit\models;
+namespace rebeka\tests\unit\models;
 
 use Codeception\Test\Unit;
 use common\fixtures\UserFixture;
-use frontend\models\ResendVerificationEmailForm;
+use rebeka\models\ResendVerificationEmailForm;
 
 class ResendVerificationEmailFormTest extends Unit
 {
     /**
-     * @var \frontend\tests\UnitTester
+     * @var \rebeka\tests\UnitTester
      */
     protected $tester;
 

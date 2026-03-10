@@ -1,9 +1,9 @@
 <?php
 
-namespace frontend\tests\functional;
+namespace rebeka\tests\functional;
 
 use common\fixtures\UserFixture;
-use frontend\tests\FunctionalTester;
+use rebeka\tests\FunctionalTester;
 
 class ResendVerificationEmailCest
 {

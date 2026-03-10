@@ -11,7 +11,7 @@ return [
     'id' => 'app-rebeka',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
-    'controllerNamespace' => 'frontend\controllers',
+    'controllerNamespace' => 'rebeka\controllers',
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-rebeka',

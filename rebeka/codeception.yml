@@ -1,4 +1,4 @@
-namespace: frontend\tests
+namespace: rebeka\tests
 actor_suffix: Tester
 paths:
     tests: tests

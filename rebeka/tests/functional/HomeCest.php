@@ -1,8 +1,8 @@
 <?php
 
-namespace frontend\tests\functional;
+namespace rebeka\tests\functional;
 
-use frontend\tests\FunctionalTester;
+use rebeka\tests\FunctionalTester;
 
 class HomeCest
 {
