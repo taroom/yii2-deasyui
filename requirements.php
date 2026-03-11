@@ -20,10 +20,10 @@ if (!isset($frameworkPath)) {
         dirname(__FILE__) . '/../../vendor/yiisoft/yii2',
     );
     foreach ($searchPaths as $path) {
-        if (is_dir($path)) {
-            $frameworkPath = $path;
-            break;
-        }
+      if (is_dir($path)) {
+          $frameworkPath = $path;
+          break;
+      }
     }
 }
 if (!isset($frameworkPath) || !is_dir($frameworkPath)) {
@@ -31,12 +31,12 @@ if (!isset($frameworkPath) || !is_dir($frameworkPath)) {
         . "<p><strong>The path to yii framework seems to be incorrect.</strong></p>\n"
         . '<p>You need to install Yii framework via composer or adjust the framework path in file <abbr title="' . __FILE__ . '">' . basename(__FILE__) . "</abbr>.</p>\n"
         . '<p>Please refer to the <abbr title="' . dirname(dirname(dirname(__FILE__))) . "/README.md\">README</abbr> on how to install Yii.</p>\n";
-    if (!empty($_SERVER['argv'])) {
-        // do not print HTML when used in console mode
-        echo strip_tags($message);
-    } else {
-        echo $message;
-    }
+  if (!empty($_SERVER['argv'])) {
+      // do not print HTML when used in console mode
+      echo strip_tags($message);
+  } else {
+      echo $message;
+  }
     exit(1);
 }
 
@@ -49,20 +49,20 @@ $gdOK = $imagickOK = false;
 if (extension_loaded('imagick')) {
     $imagick = new Imagick();
     $imagickFormats = $imagick->queryFormats('PNG');
-    if (in_array('PNG', $imagickFormats)) {
-        $imagickOK = true;
-    } else {
-        $imagickMemo = 'Imagick extension should be installed with PNG support in order to be used for image CAPTCHA.';
-    }
+  if (in_array('PNG', $imagickFormats)) {
+      $imagickOK = true;
+  } else {
+      $imagickMemo = 'Imagick extension should be installed with PNG support in order to be used for image CAPTCHA.';
+  }
 }
 
 if (extension_loaded('gd')) {
     $gdInfo = gd_info();
-    if (!empty($gdInfo['FreeType Support'])) {
-        $gdOK = true;
-    } else {
-        $gdMemo = 'GD extension should be installed with FreeType support in order to be used for image CAPTCHA.';
-    }
+  if (!empty($gdInfo['FreeType Support'])) {
+      $gdOK = true;
+  } else {
+      $gdMemo = 'GD extension should be installed with FreeType support in order to be used for image CAPTCHA.';
+  }
 }
 
 /**

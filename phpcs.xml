@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="Yii2_Project_Rules">
+    <description>Aturan linting proyek Yii2</description>
+
+    <file>.</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/runtime/*</exclude-pattern>
+    <exclude-pattern>*/web/assets/*</exclude-pattern>
+
+    <rule ref="PSR12"/>
+
+    <rule ref="Generic.WhiteSpace.ScopeIndent">
+        <properties>
+            <property name="indent" value="2"/>
+            <property name="tabIndent" value="false"/>
+        </properties>
+    </rule>
+</ruleset>

@@ -1,0 +1,9 @@
+prepare:
+    ☐ git clone
+    ☐ composer install -vvv
+    ☐ php init (select 0)
+    ☐ copy .editorconfig to rebeka/ root folder
+    ☐ set db on common/config/main-local.php
+    ☐ ./yii migrate, for user tables
+    ☐ configure authManager on rebeka/config/main.php
+    ☐ ./yii migrate --migrationPath=@yii/rbac/migrations

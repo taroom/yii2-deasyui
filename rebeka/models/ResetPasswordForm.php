@@ -27,41 +27,41 @@ class ResetPasswordForm extends Model
      * @param array $config name-value pairs that will be used to initialize the object properties
      * @throws InvalidArgumentException if token is empty or not valid
      */
-    public function __construct($token, $config = [])
-    {
-        if (empty($token) || !is_string($token)) {
-            throw new InvalidArgumentException('Password reset token cannot be blank.');
-        }
-        $this->_user = User::findByPasswordResetToken($token);
-        if (!$this->_user) {
-            throw new InvalidArgumentException('Wrong password reset token.');
-        }
-        parent::__construct($config);
+  public function __construct($token, $config = [])
+  {
+    if (empty($token) || !is_string($token)) {
+        throw new InvalidArgumentException('Password reset token cannot be blank.');
     }
+      $this->_user = User::findByPasswordResetToken($token);
+    if (!$this->_user) {
+        throw new InvalidArgumentException('Wrong password reset token.');
+    }
+      parent::__construct($config);
+  }
 
     /**
      * {@inheritdoc}
      */
-    public function rules()
-    {
-        return [
-            ['password', 'required'],
-            ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
-        ];
-    }
+  public function rules()
+  {
+      return [
+          ['password', 'required'],
+          ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
+      ];
+  }
 
     /**
      * Resets password.
      *
      * @return bool if password was reset.
      */
-    public function resetPassword()
-    {
-        $user = $this->_user;
-        $user->setPassword($this->password);
-        $user->removePasswordResetToken();
-        $user->generateAuthKey();
+  public function resetPassword()
+  {
+      $user = $this->_user;
+      $user->setPassword($this->password);
+      $user->removePasswordResetToken();
+      $user->generateAuthKey();
 
-        return $user->save(false);
-    }
+      return $user->save(false);
+  }
 }
