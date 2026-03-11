@@ -1,5 +1,5 @@
 .not-set {
-    color: #c55;
+    color: oklch(var(--er));
     font-style: italic;
 }
 
@@ -17,12 +17,12 @@ a.desc:after {
 }
 
 a.asc:after {
-    border-bottom: solid 7px #212529;
+    border-bottom: solid 7px currentColor;
     border-top-width: 0;
 }
 
 a.desc:after {
-    border-top: solid 7px #212529;
+    border-top: solid 7px currentColor;
     border-bottom-width: 0;
 }
 
@@ -39,13 +39,14 @@ a.desc:after {
 .hint-block {
     display: block;
     margin-top: 5px;
-    color: #999;
+    color: oklch(var(--bc) / 0.6);
 }
 
 .error-summary {
-    color: #a94442;
-    background: #fdf7f7;
-    border-left: 3px solid #eed3d7;
+    color: oklch(var(--erc));
+    background: oklch(var(--er) / 0.15);
+    border-left: 3px solid oklch(var(--er));
     padding: 10px 20px;
     margin: 0 0 15px 0;
+    border-radius: 8px;
 }
