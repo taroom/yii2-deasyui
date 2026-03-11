@@ -7,8 +7,6 @@ use common\widgets\Alert;
 use rebeka\assets\AppAsset;
 use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
 
 AppAsset::register($this);
 ?>
@@ -27,44 +25,50 @@ AppAsset::register($this);
 <body class="d-flex flex-column h-100">
   <?php $this->beginBody() ?>
 
-  <header>
-    <?php
-    NavBar::begin([
-      'brandLabel' => Yii::$app->name,
-      'brandUrl' => Yii::$app->homeUrl,
-      'options' => [
-        'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-      ],
-    ]);
-    $menuItems = [
-      ['label' => 'Home', 'url' => ['/site/index']],
-      ['label' => 'About', 'url' => ['/site/about']],
-      ['label' => 'Contact', 'url' => ['/site/contact']],
-    ];
-    if (Yii::$app->user->isGuest) {
-      $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup']];
-    }
+  <header class="navbar fixed top-0 z-50 border-b border-base-300 bg-base-100/90 px-4 shadow-sm backdrop-blur">
+    <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3">
+      <div class="flex-1">
+        <?= Html::a(Html::encode(Yii::$app->name), Yii::$app->homeUrl, ['class' => 'btn btn-ghost text-lg']) ?>
+      </div>
 
-    echo Nav::widget([
-      'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
-      'items' => $menuItems,
-    ]);
-    if (Yii::$app->user->isGuest) {
-      echo Html::tag('div', Html::a('Login', ['/site/login'], ['class' => ['btn btn-link login text-decoration-none']]), ['class' => ['d-flex']]);
-    } else {
-      echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
-        . Html::submitButton(
-          'Logout (' . Yii::$app->user->identity->username . ')',
-          ['class' => 'btn btn-link logout text-decoration-none']
-        )
-        . Html::endForm();
-    }
-    NavBar::end();
-    ?>
+      <?php
+      $currentRoute = Yii::$app->controller->route;
+      $menuItems = [
+        ['label' => 'Home', 'url' => ['/site/index'], 'route' => 'site/index'],
+        ['label' => 'About', 'url' => ['/site/about'], 'route' => 'site/about'],
+        ['label' => 'Contact', 'url' => ['/site/contact'], 'route' => 'site/contact'],
+      ];
+      if (Yii::$app->user->isGuest) {
+        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'], 'route' => 'site/signup'];
+      }
+      ?>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <?php foreach ($menuItems as $item): ?>
+          <?php $isActive = strpos($currentRoute, $item['route']) === 0; ?>
+          <?= Html::a(
+            $item['label'],
+            $item['url'],
+            ['class' => 'btn btn-sm ' . ($isActive ? 'btn-primary' : 'btn-ghost')]
+          ) ?>
+        <?php endforeach; ?>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2">
+        <?php if (Yii::$app->user->isGuest): ?>
+          <?= Html::a('Login', ['/site/login'], ['class' => 'btn btn-sm btn-outline btn-primary']) ?>
+        <?php else: ?>
+          <span class="badge badge-outline badge-primary">Hi, <?= Html::encode(Yii::$app->user->identity->username) ?></span>
+          <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'm-0']) ?>
+          <?= Html::submitButton('Logout', ['class' => 'btn btn-sm btn-primary']) ?>
+          <?= Html::endForm() ?>
+        <?php endif; ?>
+      </div>
+    </div>
   </header>
 
-  <main role="main" class="flex-shrink-0">
-    <div class="container">
+  <main role="main" class="min-h-screen bg-base-200 pt-24">
+    <div class="mx-auto w-full max-w-6xl px-4 pb-8">
       <?= Breadcrumbs::widget([
         'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
       ]) ?>
@@ -73,10 +77,10 @@ AppAsset::register($this);
     </div>
   </main>
 
-  <footer class="footer mt-auto py-3 text-muted">
-    <div class="container">
-      <p class="float-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-      <p class="float-end"><?= Yii::powered() ?></p>
+  <footer class="footer border-t border-base-300 bg-base-100 px-4 py-6 text-sm">
+    <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2">
+      <p>&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
+      <p><?= Yii::powered() ?></p>
     </div>
   </footer>
 
