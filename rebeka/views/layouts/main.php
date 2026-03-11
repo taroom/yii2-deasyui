@@ -5,10 +5,38 @@
 
 use common\widgets\Alert;
 use rebeka\assets\AppAsset;
-use yii\bootstrap5\Breadcrumbs;
-use yii\bootstrap5\Html;
+use yii\helpers\Html;
+use yii\web\View;
+use yii\widgets\Breadcrumbs;
 
 AppAsset::register($this);
+$this->registerJs(<<<'JS'
+(() => {
+  const key = 'rebeka-theme';
+  const root = document.documentElement;
+  const preferred = localStorage.getItem(key);
+  const initialTheme = preferred || root.getAttribute('data-theme') || 'light';
+  root.setAttribute('data-theme', initialTheme);
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLSelectElement) || target.id !== 'theme-switcher') {
+      return;
+    }
+
+    const nextTheme = target.value || 'light';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem(key, nextTheme);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const switcher = document.getElementById('theme-switcher');
+    if (switcher) {
+      switcher.value = initialTheme;
+    }
+  });
+})();
+JS, View::POS_HEAD);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -22,7 +50,7 @@ AppAsset::register($this);
   <?php $this->head() ?>
 </head>
 
-<body class="d-flex flex-column h-100">
+<body class="min-h-screen bg-base-200 text-base-content">
   <?php $this->beginBody() ?>
 
   <header class="navbar fixed top-0 z-50 border-b border-base-300 bg-base-100/90 px-4 shadow-sm backdrop-blur">
@@ -55,6 +83,16 @@ AppAsset::register($this);
       </nav>
 
       <div class="ml-auto flex items-center gap-2">
+        <label class="select select-bordered select-sm hidden md:flex">
+          <span class="label-text">Theme</span>
+          <select id="theme-switcher" aria-label="Theme switcher">
+            <option value="light">light</option>
+            <option value="dark">dark</option>
+            <option value="cupcake">cupcake</option>
+            <option value="corporate">corporate</option>
+          </select>
+        </label>
+
         <?php if (Yii::$app->user->isGuest): ?>
           <?= Html::a('Login', ['/site/login'], ['class' => 'btn btn-sm btn-outline btn-primary']) ?>
         <?php else: ?>
@@ -67,9 +105,12 @@ AppAsset::register($this);
     </div>
   </header>
 
-  <main role="main" class="min-h-screen bg-base-200 pt-24">
+  <main role="main" class="pt-24">
     <div class="mx-auto w-full max-w-6xl px-4 pb-8">
       <?= Breadcrumbs::widget([
+        'options' => ['class' => 'breadcrumbs mb-4 text-sm'],
+        'itemTemplate' => '<li>{link}</li>',
+        'activeItemTemplate' => '<li>{link}</li>',
         'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
       ]) ?>
       <?= Alert::widget() ?>
