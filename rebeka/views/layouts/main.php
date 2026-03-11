@@ -83,15 +83,15 @@ JS, View::POS_HEAD);
       </nav>
 
       <div class="ml-auto flex items-center gap-2">
-        <label class="select select-bordered select-sm hidden md:flex">
-          <span class="label-text">Theme</span>
-          <select id="theme-switcher" aria-label="Theme switcher">
+        <div class="hidden items-center gap-2 md:flex">
+          <span class="text-sm text-base-content/70">Theme</span>
+          <select id="theme-switcher" class="select select-bordered select-sm" aria-label="Theme switcher">
             <option value="light">light</option>
             <option value="dark">dark</option>
             <option value="cupcake">cupcake</option>
             <option value="corporate">corporate</option>
           </select>
-        </label>
+        </div>
 
         <?php if (Yii::$app->user->isGuest): ?>
           <?= Html::a('Login', ['/site/login'], ['class' => 'btn btn-sm btn-outline btn-primary']) ?>
